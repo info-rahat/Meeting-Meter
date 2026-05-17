@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy — MeetingMeter</title>
+  <meta name="description" content="MeetingMeter Privacy Policy. We collect no personal data. All your data stays on your device."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── PRIVACY-SPECIFIC ─────────────────────── */
+    .legal-hero {
+      max-width: 1080px; margin: 0 auto;
+      padding: 72px 28px 48px;
+    }
+    .legal-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      color: var(--text); margin-bottom: 12px;
+    }
+    .legal-meta {
+      font-size: 0.8rem; color: var(--muted);
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .legal-meta span {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .legal-meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+
+    /* Layout: sidebar TOC + content */
+    .legal-layout {
+      max-width: 1080px; margin: 0 auto;
+      padding: 0 28px 80px;
+      display: grid; grid-template-columns: 200px 1fr; gap: 48px;
+      align-items: start;
+    }
+    @media(max-width:720px){ .legal-layout { grid-template-columns: 1fr; } .legal-toc { display: none; } }
+
+    .legal-toc {
+      position: sticky; top: 80px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .toc-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple-l); margin-bottom: 14px; }
+    .toc-link {
+      display: block; font-size: 0.78rem; color: var(--text2);
+      text-decoration: none; padding: 5px 0;
+      border-left: 2px solid transparent; padding-left: 10px;
+      transition: all 0.18s; line-height: 1.4;
+    }
+    .toc-link:hover { color: var(--purple-l); border-left-color: var(--purple); }
+
+    .legal-body { min-width: 0; }
+
+    /* Summary box */
+    .privacy-summary {
+      background: rgba(74,222,128,0.06);
+      border: 1px solid rgba(74,222,128,0.18);
+      border-radius: 12px; padding: 20px 24px;
+      margin-bottom: 44px;
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .ps-icon {
+      font-size: 1.4rem; flex-shrink: 0; margin-top: 2px;
+    }
+    .ps-title { font-size: 0.85rem; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+    .ps-text { font-size: 0.825rem; color: var(--text2); line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-wrap">
+    <a class="nav-brand" href="index.html">
+      <div class="nav-brand-mark">M²</div>
+      <span class="nav-brand-name">MeetingMeter</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="help.html">Help</a>
+      <a href="privacy.html" class="active">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <a class="nav-cta" href="index.html#store">Get the App</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="legal-hero">
+  <div class="label fade-up">Legal</div>
+  <h1 class="fade-up delay-1">Privacy Policy</h1>
+  <div class="legal-meta fade-up delay-2">
+    <span>Last updated: January 1, 2025</span>
+    <span class="legal-meta-dot"></span>
+    <span>MeetingMeter v1.0.0</span>
+    <span class="legal-meta-dot"></span>
+    <span>Applies to Windows desktop application</span>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="legal-layout">
+
+  <!-- TOC -->
+  <div class="legal-toc">
+    <div class="toc-title">Contents</div>
+    <a class="toc-link" href="#overview">1. Overview</a>
+    <a class="toc-link" href="#no-collection">2. Data We Don't Collect</a>
+    <a class="toc-link" href="#local-storage">3. Local Data Storage</a>
+    <a class="toc-link" href="#microsoft-store">4. Microsoft Store & Purchases</a>
+    <a class="toc-link" href="#connectivity">5. Internet Connectivity</a>
+    <a class="toc-link" href="#third-party">6. Third-Party Services</a>
+    <a class="toc-link" href="#children">7. Children's Privacy</a>
+    <a class="toc-link" href="#changes">8. Changes to This Policy</a>
+    <a class="toc-link" href="#contact">9. Contact</a>
+  </div>
+
+  <!-- Content -->
+  <div class="legal-body">
+
+    <!-- Summary box -->
+    <div class="privacy-summary">
+      <div class="ps-icon">🔒</div>
+      <div>
+        <div class="ps-title">The short version</div>
+        <div class="ps-text">MeetingMeter collects <strong>no personal data</strong> and sends <strong>nothing to any server</strong>. All data you create in the app — meeting history, templates — lives only on your own device. We operate no servers, no databases, and no analytics infrastructure.</div>
+      </div>
+    </div>
+
+    <div class="legal-section" id="overview">
+      <h2>1. Overview</h2>
+      <p>MeetingMeter ("the App", "we", "our") is committed to protecting your privacy. This Privacy Policy explains how we handle information in connection with our Windows desktop application, distributed through the Microsoft Store.</p>
+      <p>This policy applies to the MeetingMeter desktop application. It does not apply to third-party services such as the Microsoft Store platform itself.</p>
+    </div>
+
+    <div class="legal-section" id="no-collection">
+      <h2>2. Data We Do Not Collect</h2>
+      <p>MeetingMeter does <strong>not</strong> collect, store, transmit, process, or share any of the following:</p>
+      <ul>
+        <li>Personal identification information (name, email address, phone number)</li>
+        <li>Location or GPS data</li>
+        <li>Usage analytics, telemetry, or crash reports</li>
+        <li>Meeting names, attendee names, or financial figures you enter into the app</li>
+        <li>Device identifiers, hardware serial numbers, or fingerprints</li>
+        <li>IP addresses or any network data</li>
+        <li>Behavioral data or interaction tracking</li>
+        <li>Any form of advertising identifiers</li>
+      </ul>
+      <p>The application makes <strong>zero outbound network requests</strong> during normal usage.</p>
+    </div>
+
+    <div class="legal-section" id="local-storage">
+      <h2>3. Local Data Storage</h2>
+      <p>MeetingMeter stores the following data <strong>locally on your device only</strong>, in the folder <code>%AppData%\MeetingMeter\</code>:</p>
+      <ul>
+        <li><strong>history.json</strong> — a JSON file containing your saved meeting records (meeting name, date, duration, total cost, attendee count, rating, and optional note). Free plan: last 5 records. Premium: unlimited.</li>
+        <li><strong>templates.json</strong> — a JSON file containing your saved meeting templates (attendee roles, rates, and currency settings). Free plan: 1 template. Premium: unlimited.</li>
+      </ul>
+      <p>These files never leave your device. You may delete them manually at any time, or they will be removed when you uninstall the application through Windows Add/Remove Programs or the Microsoft Store.</p>
+      <p>Premium unlock status is managed exclusively by Microsoft's Store licensing system and is associated with your Microsoft account — not stored in our files.</p>
+    </div>
+
+    <div class="legal-section" id="microsoft-store">
+      <h2>4. Microsoft Store &amp; In-App Purchases</h2>
+      <p>The Premium upgrade ($2.99, one-time) is processed entirely by <strong>Microsoft</strong> through the Microsoft Store. MeetingMeter does not handle, receive, or store any payment information, credit card details, or billing data.</p>
+      <p>Your purchase and license are governed by <a href="https://privacy.microsoft.com" target="_blank">Microsoft's Privacy Policy</a> and <a href="https://www.microsoft.com/store/apps/terms-of-use" target="_blank">Microsoft Store Terms of Use</a>. License verification is performed locally using Microsoft's Store licensing APIs — your purchase data is never transmitted to MeetingMeter's systems (we operate none).</p>
+    </div>
+
+    <div class="legal-section" id="connectivity">
+      <h2>5. Internet Connectivity</h2>
+      <p>MeetingMeter does <strong>not require an internet connection</strong> to operate. The application performs no outbound network requests of any kind during regular use — no analytics pings, no update checks, no license server calls, no API requests.</p>
+      <p>An internet connection is only involved in two scenarios:</p>
+      <ul>
+        <li><strong>Initial installation</strong> — downloading the app from the Microsoft Store</li>
+        <li><strong>In-app purchase</strong> — completing the Premium upgrade through the Microsoft Store</li>
+      </ul>
+      <p>Both of these are handled entirely by Microsoft's infrastructure, not by MeetingMeter.</p>
+    </div>
+
+    <div class="legal-section" id="third-party">
+      <h2>6. Third-Party Services</h2>
+      <p>MeetingMeter does not integrate with any third-party analytics, advertising, tracking, or data collection services. The application contains no SDKs for Firebase, Amplitude, Mixpanel, Sentry, Google Analytics, Meta Pixel, or any similar platform.</p>
+      <p>The only third-party software component used is <strong>Newtonsoft.Json</strong>, a widely-used open-source JSON serialization library licensed under the MIT License. This library operates entirely locally — it reads and writes JSON files on your device and makes no network requests.</p>
+    </div>
+
+    <div class="legal-section" id="children">
+      <h2>7. Children's Privacy</h2>
+      <p>MeetingMeter is a productivity tool designed for working professionals. We do not knowingly collect data from children under the age of 13. Because we collect <strong>no personal data from any user</strong> whatsoever, this policy applies equally and protectively to all users regardless of age.</p>
+    </div>
+
+    <div class="legal-section" id="changes">
+      <h2>8. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect changes in the application or applicable law. Any changes will be reflected on this page with a revised "Last updated" date. We encourage you to review this page periodically.</p>
+      <p>Your continued use of the application after changes are posted constitutes your acceptance of the updated Privacy Policy.</p>
+    </div>
+
+    <div class="legal-section" id="contact">
+      <h2>9. Contact</h2>
+      <p>If you have any questions or concerns about this Privacy Policy or how MeetingMeter handles data, please contact us:</p>
+      <p>
+        <strong>Email:</strong>
+        <a href="mailto:help.rahat24@gmail.com">help.rahat24@gmail.com</a>
+      </p>
+      <p>You may also leave feedback via the Microsoft Store review system for the MeetingMeter listing. We aim to respond to all inquiries within 48 hours.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-left">
+      <span class="footer-brand-name">MeetingMeter</span>
+      <span class="footer-copy">© 2025 MeetingMeter. All rights reserved.</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="help.html">Help</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

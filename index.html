@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MeetingMeter — Track Your Meeting Costs</title>
+  <meta name="description" content="MeetingMeter shows you the real financial cost of every meeting — live. Available on Microsoft Store."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── HOME-SPECIFIC ─────────────────────────── */
+
+    /* Hero visual: pure geometric / typographic */
+    .hero-visual {
+      position: relative; height: 420px;
+    }
+    .hero-visual-inner {
+      position: relative; width: 100%; height: 100%;
+    }
+    /* Big cost counter */
+    .viz-cost-block {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center; z-index: 4;
+    }
+    .viz-cost-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .viz-cost-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3.6rem; font-weight: 600;
+      color: var(--purple-l);
+      line-height: 1; letter-spacing: -0.03em;
+    }
+    .viz-cost-num .currency { font-size: 2rem; vertical-align: top; margin-top: 6px; display: inline-block; }
+    .viz-cost-sub {
+      font-size: 0.72rem; color: var(--text2); margin-top: 8px; letter-spacing: 0.06em;
+    }
+    /* Orbiting rings */
+    .ring1 { width: 340px; height: 340px; left: 50%; top: 50%; margin: -170px 0 0 -170px; animation: spin-slow 22s linear infinite; }
+    .ring2 { width: 240px; height: 240px; left: 50%; top: 50%; margin: -120px 0 0 -120px; animation: spin-slow 14s linear infinite reverse; }
+    .ring3 { width: 160px; height: 160px; left: 50%; top: 50%; margin: -80px 0 0 -80px; border-color: rgba(124,58,237,0.2); }
+    /* Tick marks on ring1 */
+    .tick {
+      position: absolute; width: 6px; height: 1px;
+      background: rgba(167,139,250,0.35);
+      border-radius: 1px; transform-origin: -167px 0.5px;
+    }
+    /* Corner stats */
+    .corner-stat {
+      position: absolute; z-index: 5;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px;
+    }
+    .corner-stat .cs-val { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 500; color: var(--purple-l); }
+    .corner-stat .cs-lbl { font-size: 0.62rem; color: var(--muted); margin-top: 2px; letter-spacing: 0.06em; }
+    /* Attendee pills */
+    .att-pill {
+      position: absolute; z-index: 5;
+      background: var(--card2); border: 1px solid var(--border2);
+      border-radius: 8px; padding: 7px 12px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; color: var(--text2);
+      animation: float 3s ease-in-out infinite;
+    }
+    .att-pill .rate { font-family: 'JetBrains Mono', monospace; color: var(--purple-l); font-size: 0.7rem; }
+    .att-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+
+    /* ── FEATURE CARDS ─────────────────────────── */
+    .feature-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 26px;
+      transition: all 0.25s; position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 0% 0%, rgba(124,58,237,0.05) 0%, transparent 65%);
+    }
+    .feature-card:hover { border-color: rgba(124,58,237,0.28); transform: translateY(-3px); }
+    .f-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; font-weight: 600; color: var(--muted);
+      letter-spacing: 0.08em; margin-bottom: 12px;
+    }
+    .f-title { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .f-desc { font-size: 0.825rem; color: var(--text2); line-height: 1.65; }
+
+    /* ── PRICING ───────────────────────────────── */
+    .pricing-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 32px;
+      position: relative; overflow: hidden;
+    }
+    .pricing-card.featured {
+      border-color: rgba(124,58,237,0.4);
+      background: linear-gradient(145deg, rgba(124,58,237,0.08), var(--card));
+    }
+    .pricing-card.featured::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--purple), var(--purple-l), transparent);
+    }
+    .p-tier {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--purple-l);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .p-tier-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple-l); }
+    .p-name { font-size: 1.2rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .p-price { font-family: 'JetBrains Mono', monospace; font-size: 2.6rem; font-weight: 600; color: var(--purple-l); line-height: 1; margin-bottom: 4px; }
+    .p-price small { font-size: 0.85rem; color: var(--text2); font-family: 'Outfit', sans-serif; font-weight: 400; }
+    .p-note { font-size: 0.76rem; color: var(--muted); margin-bottom: 24px; }
+    .p-list { list-style: none; margin-bottom: 28px; }
+    .p-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.845rem; color: var(--text2);
+      padding: 7px 0; border-bottom: 1px solid var(--border);
+    }
+    .p-list li:last-child { border-bottom: none; }
+    .p-check { color: var(--green); flex-shrink: 0; margin-top: 2px; }
+    .p-lock { color: var(--muted); flex-shrink: 0; margin-top: 2px; }
+    .p-locked { color: var(--muted); }
+
+    /* ── BOTTOM CTA ────────────────────────────── */
+    .bottom-cta {
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(91,33,182,0.03));
+      border: 1px solid rgba(124,58,237,0.25);
+      border-radius: 20px; padding: 56px 40px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .bottom-cta::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--purple), var(--purple-l), var(--purple), transparent);
+    }
+    .ms-store-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 28px; border-radius: 10px;
+      background: var(--card2); border: 1px solid var(--border2);
+      font-size: 0.875rem; font-weight: 600; color: var(--text);
+      text-decoration: none; transition: all 0.2s; cursor: pointer;
+    }
+    .ms-store-btn:hover { background: rgba(124,58,237,0.12); border-color: var(--purple-l); }
+    .ms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 18px; height: 18px; }
+    .ms-grid span { border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-wrap">
+    <a class="nav-brand" href="index.html">
+      <div class="nav-brand-mark">M²</div>
+      <span class="nav-brand-name">MeetingMeter</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="help.html">Help</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <a class="nav-cta" href="#store">Get the App</a>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════
+     HERO
+══════════════════════ -->
+<div class="hero-wrap">
+  <!-- Left: text -->
+  <div>
+    <div class="badge fade-up"><span class="badge-dot"></span> Now on Microsoft Store</div>
+
+    <h1 class="section-title fade-up delay-1">
+      Every meeting<br>has a <span style="color:var(--purple-l)">real price.</span><br>See it live.
+    </h1>
+
+    <p class="section-sub fade-up delay-2" style="margin-bottom:32px;">
+      MeetingMeter calculates the real-time financial cost of your meetings based on who's in the room and their hourly rates — so your team stays focused and accountable.
+    </p>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;" class="fade-up delay-3">
+      <a class="btn btn-primary" href="#store">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Free
+      </a>
+      <a class="btn btn-ghost" href="help.html">How it works</a>
+    </div>
+
+    <p style="margin-top:18px;font-size:0.8rem;color:var(--muted);" class="fade-up delay-4">
+      Free to start &nbsp;·&nbsp; Premium unlock <span style="color:var(--green);font-weight:600;">$2.99</span> one-time
+    </p>
+  </div>
+
+  <!-- Right: geometric visual -->
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <!-- Rings -->
+      <div class="geo-ring ring1">
+        <!-- tick marks at every 30° -->
+        <div class="tick" style="transform: translateX(167px) rotate(0deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(30deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(60deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(90deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(120deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(150deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(180deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(210deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(240deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(270deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(300deg);"></div>
+        <div class="tick" style="transform: translateX(167px) rotate(330deg);"></div>
+      </div>
+      <div class="geo-ring ring2"></div>
+      <div class="geo-ring ring3"></div>
+
+      <!-- Glow core -->
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100px;height:100px;border-radius:50%;background:radial-gradient(circle, rgba(124,58,237,0.22) 0%, transparent 70%);"></div>
+
+      <!-- Central cost display -->
+      <div class="viz-cost-block">
+        <div class="viz-cost-label">Meeting Cost</div>
+        <div class="viz-cost-num"><span class="currency">$</span><span id="costAnim">0.00</span></div>
+        <div class="viz-cost-sub" id="timerAnim">00:00:00 elapsed</div>
+      </div>
+
+      <!-- Corner stat cards -->
+      <div class="corner-stat" style="top:18px;left:10px;">
+        <div class="cs-val">$4.17</div>
+        <div class="cs-lbl">Per Minute</div>
+      </div>
+      <div class="corner-stat" style="top:18px;right:10px;">
+        <div class="cs-val">$250</div>
+        <div class="cs-lbl">Per Hour</div>
+      </div>
+      <div class="corner-stat" style="bottom:18px;right:10px;">
+        <div class="cs-val">3</div>
+        <div class="cs-lbl">Attendees</div>
+      </div>
+
+      <!-- Floating attendee pills -->
+      <div class="att-pill" style="bottom:60px;left:0;animation-delay:0s;">
+        <div class="att-dot"></div>
+        <span>Sr. Developer</span>
+        <span class="rate">$95/hr</span>
+      </div>
+      <div class="att-pill" style="bottom:14px;left:30px;animation-delay:1.2s;">
+        <div class="att-dot" style="background:var(--purple-l);"></div>
+        <span>Product Manager</span>
+        <span class="rate">$90/hr</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════
+     STATS STRIP
+══════════════════════ -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div>
+      <span class="stat-val">50+</span>
+      <div class="stat-lbl">World currencies (Premium)</div>
+    </div>
+    <div>
+      <span class="stat-val">9</span>
+      <div class="stat-lbl">Preset roles built-in</div>
+    </div>
+    <div>
+      <span class="stat-val">$2.99</span>
+      <div class="stat-lbl">Premium, one-time forever</div>
+    </div>
+    <div>
+      <span class="stat-val">100%</span>
+      <div class="stat-lbl">Offline — no cloud needed</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════
+     FEATURES
+══════════════════════ -->
+<div class="section">
+  <div class="label">Features</div>
+  <h2 class="section-title">Built for teams who<br>respect each other's time</h2>
+  <p class="section-sub">From a quick standup to an all-day offsite — MeetingMeter gives you a number that focuses every room.</p>
+
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <div class="f-num">01</div>
+      <div class="f-title">Live Cost Counter</div>
+      <div class="f-desc">Watch the total cost tick up in real time, the moment you hit Start. Pause and resume anytime — the timer and cost freeze together.</div>
+    </div>
+    <div class="feature-card fade-up delay-1">
+      <div class="f-num">02</div>
+      <div class="f-title">Role-Based Attendees</div>
+      <div class="f-desc">Choose from 9 preset roles — CEO, PM, Senior Dev, Designer, HR and more — each with default market rates you can override freely.</div>
+    </div>
+    <div class="feature-card fade-up delay-2">
+      <div class="f-num">03</div>
+      <div class="f-title">Multi-Currency</div>
+      <div class="f-desc">Free plan covers USD, EUR, GBP, CAD, and BDT. Premium unlocks all 50+ world currencies with a full-text search selector.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="f-num">04</div>
+      <div class="f-title">Meeting Summary & Rating</div>
+      <div class="f-desc">After every meeting, see total cost, per-person cost, equivalent purchases, and give the meeting a 1–5 star rating with optional notes.</div>
+    </div>
+    <div class="feature-card fade-up delay-1">
+      <div class="f-num">05</div>
+      <div class="f-title">History & Templates</div>
+      <div class="f-desc">Your last 5 meetings stay saved (unlimited with Premium). Save your team setup as a template and reload it with one tap — no re-entering every time.</div>
+    </div>
+    <div class="feature-card fade-up delay-2">
+      <div class="f-num">06</div>
+      <div class="f-title">Export & Charts</div>
+      <div class="f-desc">Premium users can export history to CSV, generate PDF reports, and view bar charts + summary stats across all their past meetings.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════
+     PRICING
+══════════════════════ -->
+<div class="section">
+  <div class="label">Pricing</div>
+  <h2 class="section-title">Honest pricing.<br>No subscriptions.</h2>
+  <p class="section-sub">Start completely free. Upgrade once for $2.99 and unlock every feature — permanently.</p>
+
+  <div class="pricing-grid">
+    <!-- Free -->
+    <div class="pricing-card">
+      <div class="p-tier"><span class="p-tier-dot" style="background:var(--text2);"></span>Free</div>
+      <div class="p-name">Starter</div>
+      <div class="p-price">$0 <small>forever</small></div>
+      <div class="p-note">Everything you need for small meetings</div>
+      <ul class="p-list">
+        <li><span class="p-check">✓</span> Up to 3 attendees</li>
+        <li><span class="p-check">✓</span> 5 currencies (USD, EUR, GBP, CAD, BDT)</li>
+        <li><span class="p-check">✓</span> Live timer &amp; cost counter</li>
+        <li><span class="p-check">✓</span> Meeting summary + star rating</li>
+        <li><span class="p-check">✓</span> Last 5 history records</li>
+        <li><span class="p-check">✓</span> 1 saved template</li>
+      </ul>
+      <a class="btn btn-ghost" style="width:100%;justify-content:center;" href="#store">Download Free</a>
+    </div>
+
+    <!-- Premium -->
+    <div class="pricing-card featured">
+      <div class="p-tier"><span class="p-tier-dot"></span>Premium</div>
+      <div class="p-name">Unlimited</div>
+      <div class="p-price">$2.99 <small>one-time</small></div>
+      <div class="p-note">Pay once. Everything unlocked forever.</div>
+      <ul class="p-list">
+        <li><span class="p-check">✓</span> <strong>Unlimited attendees</strong></li>
+        <li><span class="p-check">✓</span> All 50+ world currencies</li>
+        <li><span class="p-check">✓</span> Unlimited history records</li>
+        <li><span class="p-check">✓</span> Unlimited templates</li>
+        <li><span class="p-check">✓</span> Export as CSV &amp; PDF</li>
+        <li><span class="p-check">✓</span> History charts &amp; stats overview</li>
+      </ul>
+      <a class="btn btn-primary" style="width:100%;justify-content:center;" href="#store">Get Premium — $2.99</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════
+     BOTTOM CTA
+══════════════════════ -->
+<div class="section" id="store">
+  <div class="bottom-cta">
+    <div class="label" style="justify-content:center;text-align:center;">Available Now</div>
+    <h2 class="section-title" style="max-width:500px;margin:0 auto 14px;">Get MeetingMeter<br>on Windows</h2>
+    <p style="font-size:0.9rem;color:var(--text2);margin-bottom:32px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.7;">
+      Native Windows desktop app. Built with .NET 8. Works 100% offline. No account required.
+    </p>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:center;">
+      <a class="ms-store-btn" href="#" onclick="return storeAlert()">
+        <div class="ms-grid">
+          <span style="background:#F25022;"></span>
+          <span style="background:#7FBA00;"></span>
+          <span style="background:#00A4EF;"></span>
+          <span style="background:#FFB900;"></span>
+        </div>
+        Get it on Microsoft Store
+      </a>
+      <a class="btn btn-primary" href="#" onclick="return storeAlert()">
+        Download Free
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <p style="margin-top:20px;font-size:0.75rem;color:var(--muted);">Requires Windows 10 or 11 · .NET 8 Runtime (auto-installed from Store)</p>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-left">
+      <span class="footer-brand-name">MeetingMeter</span>
+      <span class="footer-copy">© 2025 MeetingMeter. All rights reserved.</span>
+    </div>
+    <div class="footer-links">
+      <a href="help.html">Help</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Animate cost counter
+  let cost = 0, secs = 0;
+  const costEl = document.getElementById('costAnim');
+  const timerEl = document.getElementById('timerAnim');
+  const ratePerSec = 250 / 3600; // $250/hr ÷ 3600
+  setInterval(() => {
+    cost += ratePerSec;
+    secs++;
+    if (costEl) costEl.textContent = cost.toFixed(2);
+    if (timerEl) {
+      const m = String(Math.floor(secs/60)).padStart(2,'0');
+      const s = String(secs%60).padStart(2,'0');
+      timerEl.textContent = `00:${m}:${s} elapsed`;
+    }
+  }, 1000);
+
+  function storeAlert() {
+    alert('MeetingMeter will be available on the Microsoft Store soon!\nThis link will be updated with the official Store URL upon publication.');
+    return false;
+  }
+</script>
+</body>
+</html>
